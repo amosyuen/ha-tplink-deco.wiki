@@ -1,0 +1,1 @@
+Initializing the TP-Link Deco wiki.
