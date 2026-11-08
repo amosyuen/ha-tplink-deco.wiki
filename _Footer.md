@@ -1,0 +1,1 @@
+[Repository](https://github.com/amosyuen/ha-tplink-deco) | [Releases](https://github.com/amosyuen/ha-tplink-deco/releases) | [Report an issue](https://github.com/amosyuen/ha-tplink-deco/issues/new/choose)

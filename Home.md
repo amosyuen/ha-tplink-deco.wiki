@@ -1,1 +1,33 @@
-Initializing the TP-Link Deco wiki.
+# TP-Link Deco for Home Assistant
+
+This wiki documents installation, configuration, entities, actions, diagnostics, and troubleshooting for the TP-Link Deco custom integration.
+
+The integration connects to the **local Deco web administration interface** and polls Deco nodes and connected clients. Support can vary between models and firmware versions because TP-Link does not provide a stable public API for these endpoints.
+
+## Start here
+
+1. Read [[Installation]] before adding the integration.
+2. Use the **Deco owner password** with username `admin`. Manager credentials do not work.
+3. Enter the complete local web address, including `http://` or `https://`.
+4. If the Deco uses a self-signed HTTPS certificate, disable **Verify SSL certificate is valid**.
+5. Review [[Configuration]] before changing polling or timeout settings.
+
+## Wiki pages
+
+- [[Installation]] - Marketplace, HACS, manual installation, and first setup
+- [[Configuration]] - every configuration option and recommended defaults
+- [[Entities-and-Actions]] - trackers, sensors, controls, and actions
+- [[Troubleshooting]] - common errors and firmware-specific behavior
+- [[Diagnostics-and-Bug-Reports]] - diagnostics, debug logs, and useful issue reports
+- [[Supported-Devices-and-Firmware]] - reported models and firmware notes
+- [[FAQ]] - short answers to common questions
+
+## Important security notes
+
+- Never post passwords, cookies, tokens, `stok` values, encryption keys, or complete HTTP headers.
+- Home Assistant diagnostics redact known credentials and replace client and Deco identifiers with generated IDs, but review the file before sharing it.
+- Files created by `tplink_deco.download_system_log` contain the router's own log and are **not automatically redacted**. Review and sanitize them before uploading.
+
+## Getting help
+
+Search existing [issues](https://github.com/amosyuen/ha-tplink-deco/issues) first. When opening a new issue, include the integration version, Home Assistant version, Deco model, hardware version, firmware version, diagnostics, and the relevant sanitized log section.

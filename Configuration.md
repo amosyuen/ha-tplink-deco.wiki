@@ -1,0 +1,95 @@
+# Configuration
+
+Configuration and reconfiguration are performed from **Settings > Devices & services > TP-Link Deco**.
+
+## Connection settings
+
+### Host
+
+Enter the complete local address used to open the main Deco web interface:
+
+```text
+http://192.168.68.1
+```
+
+or:
+
+```text
+https://192.168.68.1
+```
+
+Do not enter the Deco cloud address, an app-only address, or the IP address of an unrelated gateway. If HTTP redirects to HTTPS, use the final HTTPS address directly.
+
+### Username and password
+
+- Username: `admin`
+- Password: the Deco **owner** account password
+
+Manager credentials do not work. Leading or trailing characters introduced by copy and paste can also cause `invalid_auth`.
+
+### Verify SSL certificate is valid
+
+Leave this enabled only when the Deco presents a certificate trusted by Home Assistant. Disable it when the browser reports a self-signed or untrusted local certificate.
+
+Disabling verification does not change HTTPS encryption. It disables validation of the certificate's trust chain, which is commonly required for local router certificates.
+
+## Polling settings
+
+### Polling interval
+
+Controls regular performance, client, and optional endpoint updates.
+
+- 10 seconds
+- 30 seconds (default)
+- 60 seconds
+- 120 seconds
+
+Short intervals provide fresher data but increase load on the Deco's embedded web server.
+
+### Deco status polling interval
+
+Controls `device_list` separately from client and performance polling.
+
+- Minimum automatic interval: 10 seconds
+- `0`: query `device_list` only during startup or a manual refresh
+
+Use a longer interval or `0` when `device_list` briefly interrupts wireless backhaul on affected firmware. Client tracking and performance polling continue when automatic Deco status polling is disabled. Press **Refresh Deco status** after topology changes or adding a node.
+
+### Consider home
+
+How long a missing client remains home before its tracker changes to not home. Increase this when clients briefly disappear between polls.
+
+### Timeout seconds
+
+Maximum time to wait for a router request. Increasing this can help slow firmware, but the Deco may enforce its own timeout first.
+
+### Timeout error retry count
+
+Number of retries after a request timeout. Higher values can improve tolerance but also extend a slow polling cycle and increase router load.
+
+## Device and entity settings
+
+### Link client trackers to devices by MAC address
+
+Enabled by default. Home Assistant may combine a Deco client tracker with a device from another integration when both expose the same MAC address.
+
+Disable this option to keep client trackers separate. Existing combined devices may need to be removed manually after disabling it.
+
+### Show WiFi network names
+
+Adds SSID attributes to the read-only WiFi status sensors. Passwords are never read. The attribute may be omitted when firmware does not expose a name.
+
+### Name prefixes and postfixes
+
+Optional prefixes and postfixes can be applied independently to clients and Deco nodes. Changing them changes displayed names; avoid repeatedly changing them when stable names are important to dashboards.
+
+### Disable new entities by default
+
+Open the integration menu, select **System options**, and disable **Enable newly added entities**. This is useful on networks with many transient clients.
+
+## Runtime controls
+
+- **Polling** switch: pauses or resumes all integration polling
+- **Polling interval** select: changes the regular interval
+- **Refresh Deco status** button: immediately refreshes `device_list`
+- `tplink_deco.pause_polling` and `tplink_deco.resume_polling`: equivalent actions for automations
