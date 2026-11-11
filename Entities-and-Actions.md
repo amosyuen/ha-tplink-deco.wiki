@@ -57,6 +57,8 @@ WiFi sensors are read-only. Changing WiFi state is not supported because local w
 
 Entity IDs can differ when Home Assistant resolves naming conflicts. Use the entity registry instead of assuming an exact entity ID.
 
+Since v3.15.0, polling switches use entry-specific unique IDs. The legacy registry entry is migrated for its owning entry so its entity ID is retained.
+
 ## Actions
 
 ### Pause and resume polling
@@ -73,7 +75,7 @@ action: tplink_deco.resume_polling
 
 ```yaml
 action: tplink_deco.reboot_deco
-target:
+data:
   device_id:
     - 0123456789abcdef0123456789abcdef
 ```
@@ -99,4 +101,12 @@ Files are saved under:
 
 `config_entry_id` is optional when exactly one TP-Link Deco entry is loaded and required when multiple entries are loaded. A filename cannot contain a directory path.
 
+In **Developer tools > Actions**, select `tplink_deco.download_system_log` and use the form to choose the entry. The YAML above is a script/automation action; omit `response_variable` in the interactive action editor. The response contains `path` and `line_count`.
+
+Omitting `filename` uses `deco-<timestamp>.log`. An existing file with the same name is overwritten. This action downloads the router log; it is not the redacted Home Assistant diagnostics download.
+
 The action is unavailable on legacy encrypted sessions such as the currently documented Deco S7 firmware. Router system logs are not automatically redacted; inspect them before sharing.
+
+## Automatic syslog forwarding
+
+Forwarding is configured in the integration options, not through a new sensor or download action. It is disabled by default and supports UDP or TCP. The first successful download establishes a starting position without sending old history. See [[Syslog]] for setup, limits and tests.

@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Configuration]]
 - [[Entities and Actions|Entities-and-Actions]]
+- [[Syslog]]
 - [[Troubleshooting]]
 - [[Diagnostics and Bug Reports|Diagnostics-and-Bug-Reports]]
 - [[Supported Devices and Firmware|Supported-Devices-and-Firmware]]

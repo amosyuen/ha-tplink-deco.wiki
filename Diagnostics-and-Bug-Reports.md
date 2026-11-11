@@ -11,6 +11,8 @@ Good diagnostics distinguish an integration defect from a network, credential, s
 
 The diagnostics implementation redacts known sensitive configuration values including host, username, password, tokens, cookies, sessions, and `stok`. Deco and client identifiers are replaced with generated identifiers such as `deco_1` and `client_1`.
 
+The configured syslog receiver host is also redacted. This does not sanitize messages already sent to that receiver.
+
 Diagnostics include:
 
 - integration configuration without credentials;
@@ -23,6 +25,10 @@ Diagnostics include:
 Always review the downloaded file before posting it.
 
 ## Enable debug logging
+
+For a temporary test, open **Settings > Devices & services > TP-Link Deco**, use the integration menu to enable debug logging, reproduce the issue and then disable it. Home Assistant offers the collected log for download. Avoid leaving debug logging enabled indefinitely.
+
+If temporary UI logging is unavailable, use the YAML alternative below. Merge it into any existing `logger:` section instead of adding a duplicate key.
 
 Add this to `configuration.yaml`:
 
@@ -52,6 +58,16 @@ These are different files:
 - **Deco system log:** router-generated log downloaded by `tplink_deco.download_system_log`.
 
 The Deco system log is not automatically redacted. Treat it as sensitive and inspect it before sharing.
+
+Forwarded syslog messages are also raw router log content. They may contain authentication proofs, encrypted login material and certificate-related protocol output as well as client names and addresses. A screenshot of a receiver can expose the same information as a downloaded file.
+
+HA debug logging and the syslog minimum log level are independent settings. Enabling debug logging helps inspect forwarding and polling but does not make raw Deco logs safe to share.
+
+## Reporting a syslog problem
+
+Include the selected UDP/TCP protocol, receiver type, forwarding interval, minimum log level, whether the receiver actually received messages and whether normal polling continued. State whether the test was before or after an HA restart or integration reload.
+
+Do not post an unredacted receiver screenshot or the entire router log. Start with the HA forwarding/error messages, diagnostics and a sanitized example only if necessary.
 
 ## Information required for a bug report
 

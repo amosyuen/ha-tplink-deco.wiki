@@ -15,7 +15,7 @@ Start by updating the integration, restarting Home Assistant, and confirming the
 | Clients show zero or are missing           | Client endpoint failure or incorrect Deco app data                      | Compare with the Deco app and local web UI; update firmware and integration                                     |
 | Extra devices are linked                   | Another integration exposes the same MAC address                        | Disable MAC linking in options or accept Home Assistant's combined device                                       |
 | Startup is slow                            | Old integration waiting for initial client refresh                      | Update to v3.14.2 or newer                                                                                      |
-| Duplicate polling switch                   | Old multi-entry unique ID                                               | Update to v3.15.0 or newer when available                                                                       |
+| Duplicate polling switch                   | Old multi-entry unique ID                                               | Update to v3.15.0 or newer and restart; migration preserves the old entity ID                                   |
 
 ## Unexpected error during setup
 
@@ -37,6 +37,30 @@ If the log says `unexpected character, expected a JSON value`, the selected addr
 The Deco permits a limited number of local owner sessions. Logging into the app or web portal as the owner can invalidate Home Assistant's session. Use a manager account for daily app access and reserve the owner account for Home Assistant.
 
 Current releases automatically recover from common stale-session 401/403 responses and apply bounded handling for transient HTTP 500 client endpoint failures. Persistent failures still require logs because firmware behavior differs.
+
+## Syslog receiver shows no messages
+
+See [[Syslog]] for the full test procedure. Check the saved host, port and protocol first: UDP and TCP listeners are separate, and a receiver on port 5514 will not receive data sent to the default port 514. The address must be reachable from Home Assistant, not just from the receiver itself.
+
+The first successful download after enabling only records a starting position. Allow another interval and generate a normal router log event. The default interval is five minutes.
+
+Check inbound firewall rules for the actual protocol, active network profile and HA source address. VPN software or guest-network isolation can block traffic. Do not turn off the whole firewall to test this.
+
+A local test message confirms only the local receiver. A HA message saying it forwarded lines does not prove UDP delivery; confirm real messages from HA at the receiver.
+
+## Forwarding only the newest 1000 of ... Deco system log lines
+
+This is an intentional limit, not a crash. If 3,322 new lines are fetched, only the newest 1,000 are sent and 2,322 are skipped. They are not queued for a later poll.
+
+Use a more selective minimum log level when full detail is unnecessary. Do not automatically shorten the interval on a busy mesh: downloads occupy the shared router API session. For a one-off full log, use the manual download action and handle the result as sensitive data.
+
+## Deprecated CONN_CLASS_CLOUD_POLL warning
+
+Update to stable v3.15.0 or newer and fully restart Home Assistant. The declaration was removed in #658 after beta.2 was published. Check the timestamp: an old warning can remain visible after updating. Similar warnings from other integrations are not fixed by updating TP-Link Deco.
+
+## One failed client refresh during a reload
+
+An in-flight refresh can end with `success: False` while an options change unloads the entry. Check that setup and subsequent refreshes succeed. Persistent failures or tracebacks outside reload need investigation; do not dismiss them as expected cancellation.
 
 ## Timeouts and slow polling
 

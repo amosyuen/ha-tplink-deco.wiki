@@ -2,6 +2,8 @@
 
 This wiki documents installation, configuration, entities, actions, diagnostics, and troubleshooting for the TP-Link Deco custom integration.
 
+The stable [v3.15.0 release](https://github.com/amosyuen/ha-tplink-deco/releases/tag/v3.15.0) adds manual router-log downloads and optional UDP/TCP syslog forwarding, fixes polling-switch IDs for multiple entries, and improves session cleanup. Forwarding is disabled by default; existing installations do not need to recreate their entries.
+
 The integration connects to the **local Deco web administration interface** and polls Deco nodes and connected clients. Support can vary between models and firmware versions because TP-Link does not provide a stable public API for these endpoints.
 
 ## Start here
@@ -17,6 +19,7 @@ The integration connects to the **local Deco web administration interface** and 
 - [[Installation]] - Marketplace, HACS, manual installation, and first setup
 - [[Configuration]] - every configuration option and recommended defaults
 - [[Entities-and-Actions]] - trackers, sensors, controls, and actions
+- [[Syslog]] - receiver setup, UDP/TCP testing, limits, and security
 - [[Troubleshooting]] - common errors and firmware-specific behavior
 - [[Diagnostics-and-Bug-Reports]] - diagnostics, debug logs, and useful issue reports
 - [[Supported-Devices-and-Firmware]] - reported models and firmware notes
@@ -26,7 +29,7 @@ The integration connects to the **local Deco web administration interface** and 
 
 - Never post passwords, cookies, tokens, `stok` values, encryption keys, or complete HTTP headers.
 - Home Assistant diagnostics redact known credentials and replace client and Deco identifiers with generated IDs, but review the file before sharing it.
-- Files created by `tplink_deco.download_system_log` contain the router's own log and are **not automatically redacted**. Review and sanitize them before uploading.
+- Files created by `tplink_deco.download_system_log` and forwarded syslog messages contain the router's own log and are **not automatically redacted**. They can include authentication-related protocol data, not just device names and addresses. Review and sanitize them before uploading.
 
 ## Getting help
 

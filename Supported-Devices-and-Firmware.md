@@ -26,7 +26,11 @@ This list is not a guarantee for every regional firmware, hardware revision, or 
 
 ### Deco S7
 
-The documented S7 firmware `1.3.0 Build 20220609 Rel. 64814` uses a legacy encrypted local web session over HTTP. The integration supports its authentication and numeric string responses, but manual system-log download is unavailable for this legacy transport.
+The documented S7 firmware `1.3.0 Build 20220609 Rel. 64814` uses a legacy encrypted local web session over HTTP. The integration supports its authentication and numeric string responses, but manual system-log download and automatic syslog forwarding are unavailable for this legacy transport. Enabling forwarding results in one warning, then forwarding stops until the integration is reloaded.
+
+### System-log feature coverage
+
+Basic tracking support does not imply support for every optional endpoint. The manual download implementation was live tested by its contributor on an X50-5G. The maintainer also tested manual download, UDP/TCP forwarding, restart recovery and disabling forwarding on their own mesh for v3.15.0. These results are not a guarantee for all models listed above.
 
 ### Deco X20
 

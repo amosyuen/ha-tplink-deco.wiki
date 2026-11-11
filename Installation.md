@@ -94,3 +94,16 @@ Check all of the following:
 - the Home Assistant log does not contain an import or requirements error.
 
 For manual installations, compare the version in `manifest.json` with the release you intended to install.
+
+## Updating an existing installation
+
+Back up Home Assistant before updating. Use the current stable release unless a maintainer asks you to test a specific prerelease.
+
+- For Marketplace/HACS, install the update and fully restart Home Assistant.
+- For manual updates, back up the old integration folder and replace all files with the complete folder from the same release, including new Python modules and translations. Fully restart Home Assistant afterward.
+- Do not delete the configured integration, its devices, or registry files merely to update the code.
+- Verify the loaded version on the integration page. A reload alone does not replace already-imported Python modules.
+
+v3.15.0 preserves existing configuration entries and migrates the polling switch's old unique ID to an entry-specific ID while preserving its entity ID. Existing automations should continue to use the same switch. Syslog forwarding remains off until explicitly enabled.
+
+Historical beta releases remain available for reference. Use stable v3.15.0 rather than beta.1 or beta.2 for the completed feature set.

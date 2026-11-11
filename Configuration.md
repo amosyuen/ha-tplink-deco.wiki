@@ -93,3 +93,24 @@ Open the integration menu, select **System options**, and disable **Enable newly
 - **Polling interval** select: changes the regular interval
 - **Refresh Deco status** button: immediately refreshes `device_list`
 - `tplink_deco.pause_polling` and `tplink_deco.resume_polling`: equivalent actions for automations
+
+Each entry has an independent polling switch. Its unique ID is scoped to the entry, and migration preserves the existing switch entity ID. With multiple entries, use the individual switches: the pause/resume actions do not expose an entry selector and should not be treated as reliable per-mesh targeting.
+
+Successful entry unload/reload stops coordinator activity before a best-effort logout. If a platform refuses to unload, runtime state is retained. A full HA restart is not itself proof that a router logout request was sent.
+
+## Syslog forwarding
+
+Available since v3.15.0 and disabled by default. Configure each entry independently.
+
+| Option                                         | Default | Meaning                                                |
+| ---------------------------------------------- | ------- | ------------------------------------------------------ |
+| Forward the Deco system log to a syslog server | Off     | Enables background downloads and forwarding            |
+| Syslog server host                             | Empty   | Receiver IP address or hostname; required when enabled |
+| Syslog server port                             | 514     | Receiver port, from 1 to 65535                         |
+| Syslog protocol                                | UDP     | UDP datagrams or newline-framed TCP                    |
+| Minimum system log level to forward            | ALL     | Router-side severity filter                            |
+| Syslog forwarding interval in seconds          | 300     | Independent download interval; minimum 60 seconds      |
+
+Enter a host without `http://` or `https://`. Match the receiver's protocol and port exactly. Forwarding pauses with the entry's polling switch; a request already running may finish.
+
+System-log downloads share the Deco API session and can delay other polling. Each poll sends at most the newest 1,000 new lines; older excess lines are discarded. Transport is unencrypted and logs are not redacted. See [[Syslog]] before enabling.

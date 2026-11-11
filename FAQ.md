@@ -48,6 +48,26 @@ No. It stops scheduled updates while keeping entities and the session loaded. Re
 
 Under `<config>/tplink_deco_logs`. The router log is not automatically redacted.
 
+## Can I send logs to a syslog server?
+
+Yes, since v3.15.0. Enable forwarding in the entry's integration options and configure the receiver host, port and UDP/TCP protocol. It is off by default. See [[Syslog]].
+
+## Is syslog a complete log archive?
+
+No. Each poll forwards at most the newest 1,000 new lines and skips older excess lines. UDP delivery is best effort; TCP retries can duplicate partially delivered data. Use manual download when you need the full log currently retained by the router.
+
+## Is syslog encrypted or automatically anonymized?
+
+No. Use a trusted local receiver and inspect output before sharing. Raw logs can contain authentication-related protocol data, not just network identifiers.
+
+## Why does nothing arrive immediately after enabling forwarding?
+
+The first successful download records the current position without sending old history. Wait for a subsequent poll and confirm new router log events exist. Check the exact receiver port and protocol as well as firewall/VPN restrictions.
+
+## Why do beta.2 users still see the deprecated connection-class warning?
+
+The fix was merged after beta.2. Install stable v3.15.0 or newer and restart Home Assistant. Historical warnings may remain visible; compare their timestamps.
+
 ## Why does the Deco app show the same wrong client list as Home Assistant?
 
 That strongly suggests a firmware-side client database or API problem. Reboot the mesh, check for firmware updates, and contact TP-Link when both interfaces remain incorrect.
